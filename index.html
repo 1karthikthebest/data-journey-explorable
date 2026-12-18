@@ -1,0 +1,1588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Internet — A Journey of Data</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #071426;
+  --panel: #10243b;
+  --panel2: #162e49;
+  --line: #294761;
+  --text: #f1f6fc;
+  --muted: #9bb0c7;
+  --cyan: #47e4ee;
+  --blue: #66aaff;
+  --green: #60e0ae;
+  --yellow: #ffd36b;
+  --red: #ff7777;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+header {
+  height: 70px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(7,20,38,.94);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--cyan); }
+
+.header-right {
+  font-family: 'DM Mono', monospace;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.container {
+  width: min(1050px, 90%);
+  margin: auto;
+}
+
+.hero {
+  padding: 75px 0 55px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -3px;
+  max-width: 800px;
+  margin: 20px 0;
+}
+
+h1 span { color: var(--cyan); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.progress-wrap {
+  background: var(--panel);
+  height: 5px;
+  position: sticky;
+  top: 70px;
+  z-index: 9;
+}
+
+.progress {
+  height: 5px;
+  width: 0%;
+  background: var(--cyan);
+  transition: width .4s;
+}
+
+.chapter-nav {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: var(--panel2);
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.chapter {
+  display: none;
+  padding: 45px 0 80px;
+  animation: appear .4s ease;
+}
+
+.chapter.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter-number {
+  color: var(--cyan);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 43px);
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.card h3 { margin-top: 0; }
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.story-box {
+  background: var(--panel2);
+  padding: 25px;
+  border-radius: 13px;
+  min-height: 190px;
+}
+
+.big-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.story-box p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+button {
+  font-family: inherit;
+}
+
+.primary {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 19px;
+  background: var(--cyan);
+  color: #071426;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary:hover { transform: translateY(-2px); }
+
+.secondary {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 17px;
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.network {
+  background: #0b1c30;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 30px 15px;
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+.network-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 5px;
+}
+
+.node {
+  text-align: center;
+  min-width: 75px;
+  z-index: 1;
+}
+
+.node-icon {
+  width: 62px;
+  height: 62px;
+  border: 1px solid #386080;
+  background: #17334e;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  margin: auto auto 10px;
+}
+
+.node small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.connection {
+  height: 3px;
+  flex: 1;
+  background: #316c91;
+  position: relative;
+  min-width: 20px;
+}
+
+.packet {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: var(--cyan);
+  border-radius: 50%;
+  top: -5px;
+  left: 0;
+  box-shadow: 0 0 15px var(--cyan);
+}
+
+.traveling {
+  animation: movePacket 2s linear forwards;
+}
+
+@keyframes movePacket {
+  from { left: 0; }
+  to { left: calc(100% - 13px); }
+}
+
+.explanation {
+  border-left: 3px solid var(--cyan);
+  background: var(--panel);
+  padding: 17px 20px;
+  margin: 18px 0;
+  color: var(--muted);
+  line-height: 1.8;
+  border-radius: 0 9px 9px 0;
+}
+
+.explanation strong { color: var(--text); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+input {
+  background: #0b1c30;
+  color: white;
+  border: 1px solid #42627f;
+  padding: 13px;
+  border-radius: 8px;
+  font: inherit;
+  width: min(100%, 390px);
+}
+
+input:focus {
+  outline: 2px solid var(--cyan);
+}
+
+.packet-list {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.packet-item {
+  border: 1px solid #327b9a;
+  background: #14334d;
+  color: var(--cyan);
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+.packet-item.lost {
+  border-color: var(--red);
+  color: var(--red);
+  text-decoration: line-through;
+}
+
+.packet-item.received {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.status {
+  color: var(--cyan);
+  margin-top: 15px;
+  min-height: 24px;
+  font-weight: 700;
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.route {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 17px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.route.selected {
+  border-color: var(--cyan);
+  background: #173c53;
+}
+
+.route strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.route small { color: var(--muted); }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.info {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.info p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: white;
+  text-align: left;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.quiz-option:hover { border-color: var(--cyan); }
+
+.quiz-option.correct { border-color: var(--green); }
+.quiz-option.wrong { border-color: var(--red); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+}
+
+.chapter-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+@media(max-width:650px) {
+  header { padding: 0 5%; }
+  .story, .info-grid, .route-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 50px; }
+  .network { padding: 20px 5px; }
+  .node { min-width: 55px; }
+  .node-icon { width: 45px; height: 45px; font-size: 21px; }
+  .node small { font-size: 9px; }
+  .connection { min-width: 10px; }
+}
+
+
+/* VISUAL STORY SIMULATION */
+.animation-screen {
+  background: #0b1c30;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 25px 0;
+  overflow: hidden;
+}
+.scene-label {
+  color: var(--cyan);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+.scene-world {
+  min-height: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  background: radial-gradient(circle at 50% 50%, #173c53, #0b1c30 72%);
+  border-radius: 12px;
+  margin-top: 14px;
+  padding: 20px 10px;
+}
+.scene-device {
+  width: 86px;
+  min-width: 70px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.scene-device .device-icon {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #386080;
+  background: #17334e;
+  border-radius: 16px;
+  font-size: 32px;
+  transition: .25s;
+}
+.scene-device small {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+.scene-device.active .device-icon {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px #47e4ee66;
+  transform: translateY(-4px);
+}
+.scene-link {
+  height: 3px;
+  flex: 1;
+  min-width: 12px;
+  background: #316c91;
+  position: relative;
+}
+.scene-link::after {
+  content: "";
+  position: absolute;
+  inset: -4px auto -4px 0;
+  width: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+.scene-link.lit::after {
+  width: 100%;
+  transition: width .65s ease;
+}
+.scene-packet {
+  position: absolute;
+  left: 12%;
+  top: 48%;
+  z-index: 4;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: var(--yellow);
+  color: #071426;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font: 800 10px 'DM Mono', monospace;
+  box-shadow: 0 0 18px #ffd36b88;
+  pointer-events: none;
+}
+.scene-packet.fly-to-router { animation: flyToRouter 1.15s ease-in-out forwards; }
+.scene-packet.fly-to-server { animation: flyToServer 1.35s ease-in-out forwards; }
+.scene-packet.fly-home { animation: flyHome 1.35s ease-in-out forwards; }
+@keyframes flyToRouter {
+  0% { left: 12%; opacity: 0; }
+  12% { opacity: 1; }
+  100% { left: 39%; opacity: 1; }
+}
+@keyframes flyToServer {
+  0% { left: 39%; opacity: 0; }
+  12% { opacity: 1; }
+  100% { left: 88%; opacity: 1; }
+}
+@keyframes flyHome {
+  0% { left: 88%; opacity: 0; }
+  12% { opacity: 1; }
+  100% { left: 12%; opacity: 1; }
+}
+.scene-caption {
+  min-height: 24px;
+  text-align: center;
+  color: var(--muted);
+  padding-top: 15px;
+  font-size: 14px;
+}
+.animation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+@media(max-width:650px) {
+  .scene-world { gap: 4px; padding: 16px 4px; min-height: 190px; }
+  .scene-device { min-width: 52px; width: 62px; }
+  .scene-device .device-icon { width: 48px; height: 48px; font-size: 24px; }
+  .scene-device small { font-size: 8px; }
+}
+
+
+
+/* MULTI-LAYER DATA TRANSFER EFFECT */
+.scene-world { isolation: isolate; }
+.network-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .35;
+  pointer-events: none;
+}
+.network-backdrop svg { width: 100%; height: 100%; overflow: visible; }
+.net-path {
+  fill: none;
+  stroke: #47e4ee;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 10;
+  opacity: .48;
+}
+.network-dots circle {
+  fill: #47e4ee;
+  filter: drop-shadow(0 0 5px #47e4ee);
+  opacity: .8;
+}
+.data-stream {
+  position: absolute;
+  z-index: 3;
+  left: 12%;
+  display: flex;
+  gap: 7px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.data-stream i {
+  display: block;
+  padding: 5px 7px;
+  border: 1px solid #47e4ee88;
+  border-radius: 5px;
+  color: #47e4ee;
+  background: #071426eF;
+  font: 9px 'DM Mono', monospace;
+  font-style: normal;
+  box-shadow: 0 0 12px #47e4ee22;
+}
+.stream-one { top: 20%; }
+.stream-two { top: 72%; }
+.stream-three { top: 37%; }
+.scene-world.transferring .data-stream { opacity: 1; }
+.scene-world.transferring .stream-one { animation: dataLaneOne 2.6s linear infinite; }
+.scene-world.transferring .stream-two { animation: dataLaneTwo 3.2s linear infinite; }
+.scene-world.transferring .stream-three { animation: dataLaneThree 2.1s linear infinite; }
+@keyframes dataLaneOne {
+  from { transform: translateX(0); }
+  to { transform: translateX(570%); }
+}
+@keyframes dataLaneTwo {
+  from { transform: translateX(570%); }
+  to { transform: translateX(0); }
+}
+@keyframes dataLaneThree {
+  from { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(270%) translateY(16px); }
+  to { transform: translateX(570%) translateY(0); }
+}
+.signal-rings {
+  position: absolute;
+  z-index: 1;
+  left: 39%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+.signal-rings b {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  animation: signalPulse 1.8s ease-out infinite;
+}
+.signal-rings b:nth-child(2) { animation-delay: .6s; }
+.signal-rings b:nth-child(3) { animation-delay: 1.2s; }
+.scene-world.transferring .signal-rings { opacity: .75; }
+@keyframes signalPulse {
+  from { transform: scale(.5); opacity: .9; }
+  to { transform: scale(5.5); opacity: 0; }
+}
+.scene-world.transferring .net-path {
+  stroke-dasharray: 3 7;
+  animation: pathFlow 1.2s linear infinite;
+  opacity: .9;
+}
+@keyframes pathFlow { to { stroke-dashoffset: -40; } }
+.scene-world.transferring .network-dots circle {
+  animation: nodeBlink 1.1s ease-in-out infinite alternate;
+}
+.network-dots circle:nth-child(2n) { animation-delay: .25s; }
+.network-dots circle:nth-child(3n) { animation-delay: .5s; }
+@keyframes nodeBlink {
+  from { opacity: .25; r: 3px; }
+  to { opacity: 1; r: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-world.transferring *,
+  .scene-world.transferring .net-path { animation: none !important; }
+  .scene-world.transferring .data-stream { opacity: .8; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DATA<span>/</span>JOURNEY</div>
+  <div class="header-right">AN INTERACTIVE EXPLORABLE</div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress" id="progress"></div>
+</div>
+
+<main class="container">
+
+<section class="hero">
+  <div class="eyebrow">A JOURNEY THROUGH THE INTERNET</div>
+  <h1>One order.<br>Billions of <span>connections.</span></h1>
+  <p>
+    Alex orders biryani in London. Follow the request from a
+    laptop to a restaurant server — then watch the response
+    travel all the way back.
+  </p>
+</section>
+
+<nav class="chapter-nav">
+  <button class="nav-btn active" data-chapter="0">01 Story</button>
+  <button class="nav-btn" data-chapter="1">02 Local network</button>
+  <button class="nav-btn" data-chapter="2">03 The journey</button>
+  <button class="nav-btn" data-chapter="3">04 The server</button>
+  <button class="nav-btn" data-chapter="4">05 The return</button>
+  <button class="nav-btn" data-chapter="5">06 Experiment</button>
+  <button class="nav-btn" data-chapter="6">07 Challenge</button>
+</nav>
+
+<!-- CHAPTER 1 -->
+
+<section class="chapter active" id="chapter0">
+  <div class="chapter-number">CHAPTER 01 / THE STORY</div>
+  <h2>It starts with a hungry human.</h2>
+  <p class="intro">
+    Meet Alex. He's in London, it's evening, and he wants biryani.
+    He opens a restaurant website and clicks ORDER.
+  </p>
+
+
+  <div class="animation-screen">
+    <div class="scene-label">LIVE SIMULATION · ALEX'S ORDER</div>
+    <div class="scene-world" id="sceneWorld">
+      <div class="network-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1000 260" preserveAspectRatio="none">
+          <path class="net-path path-a" d="M35 55 C190 10 250 100 390 65 S650 15 965 75"/>
+          <path class="net-path path-b" d="M35 190 C180 240 260 145 420 190 S700 235 965 165"/>
+          <path class="net-path path-c" d="M35 125 C230 80 300 210 500 125 S760 70 965 130"/>
+          <path class="net-path path-d" d="M130 20 C230 100 260 160 380 245"/>
+          <path class="net-path path-e" d="M600 15 C700 95 760 160 875 240"/>
+          <g class="network-dots">
+            <circle cx="130" cy="55" r="5"/><circle cx="245" cy="115" r="4"/>
+            <circle cx="390" cy="65" r="6"/><circle cx="500" cy="125" r="5"/>
+            <circle cx="650" cy="55" r="4"/><circle cx="790" cy="105" r="6"/>
+            <circle cx="875" cy="190" r="4"/><circle cx="380" cy="220" r="4"/>
+            <circle cx="700" cy="205" r="5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="data-stream stream-one" aria-hidden="true"><i>0101</i><i>1100</i><i>0011</i></div>
+      <div class="data-stream stream-two" aria-hidden="true"><i>PKT 01</i><i>PKT 02</i><i>PKT 03</i></div>
+      <div class="data-stream stream-three" aria-hidden="true"><i>101101</i><i>010010</i><i>111000</i></div>
+      <div class="signal-rings" aria-hidden="true"><b></b><b></b><b></b></div>
+
+      <div class="scene-device active" id="sceneLaptop">
+        <div class="device-icon">💻</div>
+        <small>ALEX'S LAPTOP</small>
+      </div>
+      <div class="scene-link" id="sceneLink1"></div>
+      <div class="scene-device" id="sceneRouter">
+        <div class="device-icon">📡</div>
+        <small>WI-FI ROUTER</small>
+      </div>
+      <div class="scene-link" id="sceneLink2"></div>
+      <div class="scene-device" id="sceneInternet">
+        <div class="device-icon">🌐</div>
+        <small>INTERNET</small>
+      </div>
+      <div class="scene-link" id="sceneLink3"></div>
+      <div class="scene-device" id="sceneServer">
+        <div class="device-icon">🖥️</div>
+        <small>RESTAURANT</small>
+      </div>
+      <div class="scene-packet" id="scenePacket">ORDER DATA</div>
+    </div>
+    <div class="scene-caption" id="sceneCaption">
+      Alex is ready to order. Press play to follow the data.
+    </div>
+    <div class="animation-actions">
+      <button class="primary" id="scenePlay" onclick="startScene()">▶ Play journey</button>
+      <button class="secondary" onclick="resetScene()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-box">
+      <div class="big-icon">🧑🏻‍💻</div>
+      <h3>Alex's laptop</h3>
+      <p>
+        Alex is the client. His laptop sends a request asking
+        the restaurant's website to place an order.
+      </p>
+    </div>
+    <div class="story-box">
+      <div class="big-icon">🍛</div>
+      <h3>The restaurant</h3>
+      <p>
+        The restaurant has a server that receives requests,
+        processes orders and sends responses.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Try it: place an order</h3>
+    <p class="intro">Choose what Alex wants to order.</p>
+    <div class="controls">
+      <button class="secondary" onclick="chooseFood('Chicken biryani')">🍗 Chicken biryani</button>
+      <button class="secondary" onclick="chooseFood('Veg biryani')">🥬 Veg biryani</button>
+      <button class="secondary" onclick="chooseFood('Paneer biryani')">🧀 Paneer biryani</button>
+    </div>
+    <p class="status" id="foodStatus">No order placed yet.</p>
+  </div>
+
+  <div class="explanation">
+    <strong>Think about it:</strong> Clicking a button doesn't
+    magically make food appear. The laptop must communicate
+    with another computer somewhere else. That's where the
+    internet comes in.
+  </div>
+
+  <div class="chapter-controls">
+    <span></span>
+    <button class="primary" onclick="go(1)">Explore the network →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+
+<section class="chapter" id="chapter1">
+  <div class="chapter-number">CHAPTER 02 / LOCAL NETWORKS</div>
+  <h2>First, leave the room.</h2>
+  <p class="intro">
+    Before data can travel across the world, it usually travels
+    through a local network. Your Wi-Fi router connects devices
+    in your home to the wider internet.
+  </p>
+
+  <div class="network">
+    <div class="network-row">
+      <div class="node">
+        <div class="node-icon">📱</div>
+        <small>Phone</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">📡</div>
+        <small>Wi-Fi router</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">💻</div>
+        <small>Laptop</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation">
+    <strong>LAN = Local Area Network.</strong>
+    A LAN connects devices in a limited area, such as a home,
+    school or office. Devices can communicate through the
+    local network.
+  </div>
+
+  <div class="card">
+    <h3>Experiment: disconnect the router</h3>
+    <p class="intro">
+      What happens when your devices lose their connection
+      to the local network?
+    </p>
+    <div class="controls">
+      <button class="primary" onclick="setNetwork(false)">Disconnect router</button>
+      <button class="secondary" onclick="setNetwork(true)">Reconnect router</button>
+    </div>
+    <div class="status" id="networkStatus">All devices are connected.</div>
+  </div>
+
+  <div class="explanation">
+    <strong>Important:</strong> A LAN and the internet are not
+    the same thing. Your local network can still work even if
+    its connection to the wider internet is unavailable.
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(0)">← Previous</button>
+    <button class="primary" onclick="go(2)">Follow the data →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+
+<section class="chapter" id="chapter2">
+  <div class="chapter-number">CHAPTER 03 / ROUTING</div>
+  <h2>The journey begins.</h2>
+  <p class="intro">
+    Alex's order must travel from his device to the restaurant's
+    server. It may pass through several routers along the way.
+  </p>
+
+  <div class="network">
+    <div class="network-row">
+      <div class="node">
+        <div class="node-icon">💻</div>
+        <small>Alex</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">📡</div>
+        <small>Router 1</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">🌐</div>
+        <small>Internet</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">🖥️</div>
+        <small>Server</small>
+      </div>
+    </div>
+    <div class="packet-list" id="routePackets"></div>
+  </div>
+
+  <div class="card">
+    <h3>Send Alex's order</h3>
+    <p class="intro">
+      Watch a simplified simulation of data moving across
+      a network.
+    </p>
+    <button class="primary" id="routeButton" onclick="runRoute()">Send order →</button>
+    <div class="status" id="routeStatus">Ready to send.</div>
+  </div>
+
+  <div class="explanation">
+    <strong>What is a router?</strong>
+    A router forwards data between networks. It uses
+    destination information to decide where data should go next.
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(1)">← Previous</button>
+    <button class="primary" onclick="go(3)">Meet the server →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 4 -->
+
+<section class="chapter" id="chapter3">
+  <div class="chapter-number">CHAPTER 04 / CLIENT & SERVER</div>
+  <h2>The restaurant receives the order.</h2>
+  <p class="intro">
+    The request reaches the restaurant's server.
+    The server processes the information and decides
+    what response to send back.
+  </p>
+
+  <div class="story">
+    <div class="story-box">
+      <div class="big-icon">💻</div>
+      <h3>Client</h3>
+      <p>
+        The client is the device or application that
+        requests a service. Alex's laptop is the client.
+      </p>
+    </div>
+    <div class="story-box">
+      <div class="big-icon">🖥️</div>
+      <h3>Server</h3>
+      <p>
+        A server is a computer that provides data or services
+        to clients. It handles the incoming request.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Restaurant server simulation</h3>
+    <p class="intro">Process the order that Alex sent.</p>
+    <button class="primary" onclick="processOrder()">Process order</button>
+    <div class="status" id="serverStatus">Waiting for request...</div>
+  </div>
+
+  <div class="explanation">
+    <strong>Client-server model:</strong>
+    The client sends a request. The server processes it and
+    sends a response. This model powers websites, apps,
+    online games and many other services.
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(2)">← Previous</button>
+    <button class="primary" onclick="go(4)">Return journey →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 5 -->
+
+<section class="chapter" id="chapter4">
+  <div class="chapter-number">CHAPTER 05 / RESPONSE</div>
+  <h2>The response travels back.</h2>
+  <p class="intro">
+    The restaurant has received Alex's request.
+    Now its server sends a response back through the network.
+  </p>
+
+  <div class="network">
+    <div class="network-row">
+      <div class="node">
+        <div class="node-icon">🖥️</div>
+        <small>Server</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">🌐</div>
+        <small>Internet</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">📡</div>
+        <small>Router</small>
+      </div>
+      <div class="connection"></div>
+      <div class="node">
+        <div class="node-icon">💻</div>
+        <small>Alex</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Receive the response</h3>
+    <p class="intro">
+      Click the button to simulate the restaurant's response.
+    </p>
+    <button class="primary" onclick="returnResponse()">Send response ←</button>
+    <div class="status" id="responseStatus">Waiting for server response...</div>
+  </div>
+
+  <div class="explanation">
+    <strong>Request and response:</strong>
+    Communication usually involves both directions.
+    The client sends information, and the server sends
+    information back. A webpage, for example, may request
+    images, text and other resources.
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(3)">← Previous</button>
+    <button class="primary" onclick="go(5)">Break the network →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 6 -->
+
+<section class="chapter" id="chapter5">
+  <div class="chapter-number">CHAPTER 06 / EXPERIMENTS</div>
+  <h2>What if something goes wrong?</h2>
+  <p class="intro">
+    Networks aren't perfect. Connections can fail and data
+    can be lost. Let's experiment with packets.
+  </p>
+
+  <div class="card">
+    <h3>Send a message in packets</h3>
+    <p class="intro">
+      Type a message. We'll divide it into small pieces
+      for this simplified demonstration.
+    </p>
+    <input id="message" value="Hello from London!" maxlength="80">
+    <div class="controls">
+      <button class="primary" onclick="splitMessage()">Split into packets</button>
+      <button class="secondary" onclick="losePacket()">Simulate packet loss</button>
+      <button class="secondary" onclick="restorePackets()">Retransmit missing data</button>
+    </div>
+    <div class="status" id="packetStatus">Waiting for a message...</div>
+    <div class="packet-list" id="packetList"></div>
+    <div class="explanation" id="reassembly">
+      Your message will appear here after all packets arrive.
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info">
+      <h3>01. Packets</h3>
+      <p>
+        Data is often divided into smaller units called packets.
+        Each carries part of the information.
+      </p>
+    </div>
+    <div class="info">
+      <h3>02. Loss</h3>
+      <p>
+        Packets can be delayed or lost. Network protocols
+        help manage these situations.
+      </p>
+    </div>
+    <div class="info">
+      <h3>03. Recovery</h3>
+      <p>
+        With reliable transport such as TCP, missing data
+        can be retransmitted and reassembled.
+      </p>
+    </div>
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(4)">← Previous</button>
+    <button class="primary" onclick="go(6)">Take the challenge →</button>
+  </div>
+</section>
+
+<!-- CHAPTER 7 -->
+
+<section class="chapter" id="chapter6">
+  <div class="chapter-number">CHAPTER 07 / KNOWLEDGE CHECK</div>
+  <h2>Can you think like a network engineer?</h2>
+  <p class="intro">
+    You've followed an order from a laptop to a server and back.
+    Let's see what you've learned.
+  </p>
+
+  <div class="card">
+    <h3 id="question">Question 1</h3>
+    <p id="questionText">What does a router do?</p>
+    <div id="options"></div>
+    <div class="status" id="quizStatus"></div>
+    <button class="primary" id="nextQuestion" onclick="nextQuiz()" style="display:none;margin-top:15px">
+      Next question →
+    </button>
+  </div>
+
+  <div class="card" id="finalCard" style="display:none">
+    <div class="big-icon">🌐</div>
+    <h2>You completed the journey.</h2>
+    <p class="intro">
+      Every time you open a website, send a message or stream
+      a video, devices and networks are working together to
+      move information around the world.
+    </p>
+    <h3 id="finalScore"></h3>
+    <button class="primary" onclick="restart()">Explore again ↻</button>
+  </div>
+
+  <div class="chapter-controls">
+    <button class="secondary" onclick="go(5)">← Previous</button>
+    <span></span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    DATA/JOURNEY — AN INTERACTIVE EXPLORABLE<br>
+    Learn by exploring. Understand by experimenting.
+  </div>
+</footer>
+
+<script>
+let currentChapter = 0;
+let selectedFood = "Chicken biryani";
+let networkConnected = true;
+let packets = [];
+let lostIndex = -1;
+let quizIndex = 0;
+let score = 0;
+
+function go(index) {
+  currentChapter = index;
+
+  document.querySelectorAll(".chapter").forEach((chapter, i) => {
+    chapter.classList.toggle("active", i === index);
+  });
+
+  document.querySelectorAll(".nav-btn").forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+  });
+
+  document.getElementById("progress").style.width =
+    ((index + 1) / 7 * 100) + "%";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    go(Number(button.dataset.chapter));
+  });
+});
+
+function chooseFood(food) {
+  selectedFood = food;
+  document.getElementById("foodStatus").textContent =
+    "Order selected: " + food + ". Ready to send!";
+}
+
+function setNetwork(connected) {
+  networkConnected = connected;
+  document.getElementById("networkStatus").textContent =
+    connected
+      ? "✓ Router connected. Devices can communicate."
+      : "✕ Router disconnected. Local network communication is interrupted.";
+  document.getElementById("networkStatus").style.color =
+    connected ? "var(--green)" : "var(--red)";
+}
+
+function runRoute() {
+  if (!networkConnected) {
+    document.getElementById("routeStatus").textContent =
+      "Connection unavailable. Reconnect the network first.";
+    return;
+  }
+
+  const status = document.getElementById("routeStatus");
+  const area = document.getElementById("routePackets");
+  const button = document.getElementById("routeButton");
+
+  button.disabled = true;
+  area.innerHTML = "";
+  status.textContent = "Preparing Alex's order...";
+
+  const stages = [
+    "Request created on Alex's device...",
+    "Router forwards the data...",
+    "Data travels across the internet...",
+    "Restaurant server receives the request!"
+  ];
+
+  stages.forEach((stage, i) => {
+    setTimeout(() => {
+      status.textContent = stage;
+      const item = document.createElement("div");
+      item.className = "packet-item";
+      item.textContent = "STEP " + (i + 1) + " ✓";
+      area.appendChild(item);
+
+      if (i === stages.length - 1) {
+        button.disabled = false;
+      }
+    }, (i + 1) * 850);
+  });
+}
+
+function processOrder() {
+  document.getElementById("serverStatus").textContent =
+    "Request received. Checking the order...";
+
+  setTimeout(() => {
+    document.getElementById("serverStatus").textContent =
+      "✓ " + selectedFood + " order accepted! The server is preparing a response.";
+  }, 1200);
+}
+
+function returnResponse() {
+  const status = document.getElementById("responseStatus");
+  status.textContent = "Server is sending the response...";
+
+  setTimeout(() => {
+    status.textContent =
+      "✓ Response received! Alex's screen now shows: " +
+      selectedFood + " order confirmed.";
+  }, 1800);
+}
+
+function splitMessage() {
+  const message = document.getElementById("message").value;
+
+  if (!message.trim()) {
+    document.getElementById("packetStatus").textContent =
+      "Type a message first.";
+    return;
+  }
+
+  packets = [];
+  for (let i = 0; i < message.length; i += 5) {
+    packets.push(message.slice(i, i + 5));
+  }
+
+  lostIndex = -1;
+  renderPackets();
+
+  document.getElementById("packetStatus").textContent =
+    "✓ Message divided into " + packets.length + " packets.";
+  document.getElementById("reassembly").textContent =
+    "Message reconstructed: " + packets.join("");
+}
+
+function renderPackets() {
+  const list = document.getElementById("packetList");
+  list.innerHTML = "";
+
+  packets.forEach((packet, index) => {
+    const item = document.createElement("div");
+    item.className = "packet-item";
+
+    if (index === lostIndex) {
+      item.classList.add("lost");
+      item.textContent = "P" + (index + 1) + " LOST";
+    } else if (packets.length && lostIndex !== -1) {
+      item.classList.add("received");
+      item.textContent = "P" + (index + 1) + " ✓ " + packet;
+    } else {
+      item.textContent = "P" + (index + 1) + " · " + packet;
+    }
+
+    list.appendChild(item);
+  });
+}
+
+function losePacket() {
+  if (packets.length === 0) {
+    document.getElementById("packetStatus").textContent =
+      "Split a message first.";
+    return;
+  }
+
+  if (packets.length < 2) {
+    document.getElementById("packetStatus").textContent =
+      "Use a longer message to experiment with packet loss.";
+    return;
+  }
+
+  lostIndex = Math.floor(packets.length / 2);
+  renderPackets();
+
+  document.getElementById("packetStatus").textContent =
+    "⚠ Packet " + (lostIndex + 1) + " is missing!";
+  document.getElementById("reassembly").textContent =
+    "The receiver has incomplete data. It cannot reconstruct the full message yet.";
+}
+
+function restorePackets() {
+  if (packets.length === 0 || lostIndex === -1) {
+    document.getElementById("packetStatus").textContent =
+      "There is no missing packet to retransmit.";
+    return;
+  }
+
+  lostIndex = -1;
+  renderPackets();
+
+  document.getElementById("packetStatus").textContent =
+    "✓ Missing data retransmitted!";
+  document.getElementById("reassembly").textContent =
+    "Message reconstructed: " + packets.join("");
+}
+
+const questions = [
+  {
+    q: "What does a router do?",
+    options: [
+      "Stores all websites",
+      "Forwards data between networks",
+      "Creates electricity",
+      "Displays webpages"
+    ],
+    answer: 1,
+    explain: "Routers forward data towards its destination."
+  },
+  {
+    q: "What is a LAN?",
+    options: [
+      "A local area network",
+      "A type of laptop",
+      "A website",
+      "A search engine"
+    ],
+    answer: 0,
+    explain: "A LAN connects devices in a limited geographical area."
+  },
+  {
+    q: "What is a server?",
+    options: [
+      "A computer that provides services or data",
+      "A Wi-Fi password",
+      "A network cable",
+      "A screen"
+    ],
+    answer: 0,
+    explain: "Servers receive requests and provide data or services."
+  },
+  {
+    q: "What is a packet?",
+    options: [
+      "A complete computer",
+      "A small unit of transmitted data",
+      "A type of router",
+      "An internet browser"
+    ],
+    answer: 1,
+    explain: "Packets carry portions of data across a network."
+  },
+  {
+    q: "What happens when a reliable connection loses data?",
+    options: [
+      "The internet disappears",
+      "The computer shuts down",
+      "Missing data can be retransmitted",
+      "The server becomes a router"
+    ],
+    answer: 2,
+    explain: "TCP can retransmit missing data to provide reliable delivery."
+  }
+];
+
+function loadQuiz() {
+  const q = questions[quizIndex];
+  document.getElementById("question").textContent =
+    "Question " + (quizIndex + 1) + " / " + questions.length;
+  document.getElementById("questionText").textContent = q.q;
+  document.getElementById("quizStatus").textContent = "";
+  document.getElementById("nextQuestion").style.display = "none";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.onclick = () => {
+      if (button.disabled) return;
+
+      document.querySelectorAll(".quiz-option").forEach(b => {
+        b.disabled = true;
+      });
+
+      if (index === q.answer) {
+        score++;
+        button.classList.add("correct");
+        document.getElementById("quizStatus").textContent =
+          "✓ Correct! " + q.explain;
+        document.getElementById("quizStatus").style.color =
+          "var(--green)";
+      } else {
+        button.classList.add("wrong");
+        document.querySelectorAll(".quiz-option")[q.answer]
+          .classList.add("correct");
+        document.getElementById("quizStatus").textContent =
+          "Not quite. " + q.explain;
+        document.getElementById("quizStatus").style.color =
+          "var(--yellow)";
+      }
+
+      document.getElementById("nextQuestion").style.display =
+        "inline-block";
+    };
+
+    options.appendChild(button);
+  });
+}
+
+function nextQuiz() {
+  quizIndex++;
+
+  if (quizIndex >= questions.length) {
+    document.querySelector(".chapter.active .card").style.display = "none";
+    document.getElementById("finalCard").style.display = "block";
+    document.getElementById("finalScore").textContent =
+      "Your score: " + score + " / " + questions.length;
+    return;
+  }
+
+  loadQuiz();
+}
+
+function restart() {
+  quizIndex = 0;
+  score = 0;
+  document.querySelector(".chapter.active .card").style.display = "block";
+  document.getElementById("finalCard").style.display = "none";
+  loadQuiz();
+  go(0);
+}
+
+
+let sceneTimers = [];
+
+function clearSceneTimers() {
+  sceneTimers.forEach(timer => clearTimeout(timer));
+  sceneTimers = [];
+}
+
+function sceneDelay(callback, delay) {
+  sceneTimers.push(setTimeout(callback, delay));
+}
+
+function resetScene() {
+  clearSceneTimers();
+  document.getElementById("sceneWorld").classList.remove("transferring");
+  const packet = document.getElementById("scenePacket");
+  packet.className = "scene-packet";
+  packet.style.opacity = "0";
+
+  ["sceneLaptop", "sceneRouter", "sceneInternet", "sceneServer"].forEach((id, index) => {
+    document.getElementById(id).classList.toggle("active", index === 0);
+  });
+  ["sceneLink1", "sceneLink2", "sceneLink3"].forEach(id => {
+    document.getElementById(id).classList.remove("lit");
+  });
+
+  document.getElementById("sceneCaption").textContent =
+    "Alex is ready to order. Press play to follow the data.";
+  document.getElementById("scenePlay").disabled = false;
+  document.getElementById("scenePlay").textContent = "▶ Play journey";
+}
+
+function startScene() {
+  resetScene();
+  const packet = document.getElementById("scenePacket");
+  const caption = document.getElementById("sceneCaption");
+  const playButton = document.getElementById("scenePlay");
+  playButton.disabled = true;
+  playButton.textContent = "Journey running...";
+  document.getElementById("sceneWorld").classList.add("transferring");
+
+  caption.textContent = "1. Alex clicks ORDER. His laptop creates a request.";
+  packet.textContent = "ORDER";
+  packet.className = "scene-packet fly-to-router";
+
+  sceneDelay(() => {
+    document.getElementById("sceneRouter").classList.add("active");
+    document.getElementById("sceneLink1").classList.add("lit");
+    caption.textContent = "2. The Wi-Fi router receives the data and forwards it.";
+  }, 850);
+
+  sceneDelay(() => {
+    document.getElementById("sceneRouter").classList.remove("active");
+    document.getElementById("sceneInternet").classList.add("active");
+    document.getElementById("sceneLink2").classList.add("lit");
+    packet.className = "scene-packet fly-to-server";
+    caption.textContent = "3. The request travels through networks across the internet.";
+  }, 1500);
+
+  sceneDelay(() => {
+    document.getElementById("sceneInternet").classList.remove("active");
+    document.getElementById("sceneServer").classList.add("active");
+    document.getElementById("sceneLink3").classList.add("lit");
+    caption.textContent = "4. The restaurant's server receives the order request.";
+  }, 2850);
+
+  sceneDelay(() => {
+    packet.className = "scene-packet fly-home";
+    packet.textContent = "CONFIRMED";
+    document.getElementById("sceneServer").classList.remove("active");
+    document.getElementById("sceneInternet").classList.add("active");
+    caption.textContent = "5. The server sends a response back towards Alex.";
+  }, 3900);
+
+  sceneDelay(() => {
+    document.getElementById("sceneInternet").classList.remove("active");
+    document.getElementById("sceneRouter").classList.add("active");
+    caption.textContent = "6. The response passes through the network and reaches the router.";
+  }, 5000);
+
+  sceneDelay(() => {
+    document.getElementById("sceneRouter").classList.remove("active");
+    document.getElementById("sceneLaptop").classList.add("active");
+    caption.textContent = "✓ Alex's laptop receives the confirmation. Data made a round trip!";
+    packet.style.opacity = "0";
+    document.getElementById("sceneWorld").classList.remove("transferring");
+    playButton.disabled = false;
+    playButton.textContent = "▶ Play again";
+  }, 6150);
+}
+
+
+loadQuiz();
+go(0);
+</script>
+
+</body>
+</html>
